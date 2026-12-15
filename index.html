@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="DRRR 聊天室快捷入口与连接保持辅助工具">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <title>DRRR KeepAlive</title>
+  <style>
+    :root{color-scheme:dark;font-family:system-ui,-apple-system,"Noto Sans SC",sans-serif}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 0%,#263449 0,#111827 46%,#0b1020 100%);color:#f8fafc}
+    main{max-width:520px;margin:auto;padding:calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom))}
+    .brand{display:flex;align-items:center;gap:13px;margin:8px 0 28px}
+    .logo{width:54px;height:54px;border-radius:17px;background:#e5e7eb;color:#111827;display:grid;place-items:center;font-size:26px;font-weight:800}
+    h1{font-size:22px;margin:0 0 4px}.sub{color:#9ca3af;font-size:12px;letter-spacing:.08em}
+    .card{background:#182234;border:1px solid #334155;border-radius:20px;padding:20px;margin:16px 0;box-shadow:0 12px 32px #0003}
+    .status{display:flex;align-items:center;gap:10px;font-size:14px;color:#dbeafe}
+    .dot{width:9px;height:9px;border-radius:50%;background:#f59e0b;box-shadow:0 0 0 4px #f59e0b22}
+    p{color:#cbd5e1;line-height:1.65;font-size:14px}
+    button{width:100%;border:0;border-radius:14px;padding:15px 18px;font-size:16px;font-weight:700;cursor:pointer}
+    .primary{background:#e5e7eb;color:#111827;margin-top:16px}
+    .secondary{background:#263449;color:#f8fafc;border:1px solid #475569;margin-top:10px}
+    .small{font-size:12px;color:#94a3b8}
+    .steps{padding-left:20px;color:#cbd5e1;font-size:13px;line-height:1.8}
+    a{color:#bfdbfe}
+    footer{text-align:center;color:#64748b;font-size:11px;padding:14px}
+  </style>
+</head>
+<body>
+<main>
+  <header class="brand">
+    <div class="logo">D</div>
+    <div><h1>DRRR KeepAlive</h1><div class="sub">CHATROOM QUICK LAUNCHER · V1.0</div></div>
+  </header>
+
+  <section class="card">
+    <div class="status"><span class="dot"></span><span id="statusText">就绪 · 尚未打开聊天室</span></div>
+    <p>这是安装到手机桌面的 DRRR 独立快捷入口。点击下方按钮，在当前应用窗口中打开 DRRR 聊天室。</p>
+    <button class="primary" id="openRoom">进入 DRRR 聊天室</button>
+    <button class="secondary" id="refresh">重新载入入口</button>
+    <p class="small">聊天室地址：drrr.com</p>
+  </section>
+
+  <section class="card">
+    <strong>关于后台在线</strong>
+    <p>本版本提供独立桌面入口，不会伪造在线状态，也不会发送自动消息。网页进入后台或手机熄屏后，系统可能暂停网页脚本或网络连接，因此本工具不能保证 24 小时不断线。</p>
+    <p>如果聊天室断开，请重新打开聊天室并使用 DRRR 页面本身的登录与重连功能。</p>
+  </section>
+
+  <section class="card">
+    <strong>安装到桌面</strong>
+    <ol class="steps">
+      <li>把本项目部署到支持 HTTPS 的静态网站空间。</li>
+      <li>用华为浏览器打开网站首页。</li>
+      <li>在浏览器菜单中查找“添加到桌面”或“添加至主屏幕”。</li>
+      <li>从桌面图标启动 DRRR KeepAlive。</li>
+    </ol>
+    <p class="small">如果浏览器没有添加桌面入口的选项，或不支持 PWA，则此安装方式在当前浏览器上不可用。</p>
+  </section>
+  <footer>DRRR KeepAlive · V1.0 · 非官方第三方辅助入口</footer>
+</main>
+<script>
+  const statusText = document.getElementById('statusText');
+  document.getElementById('openRoom').addEventListener('click', () => {
+    statusText.textContent = '正在打开 DRRR…';
+    location.href = 'https://drrr.com/';
+  });
+  document.getElementById('refresh').addEventListener('click', () => location.reload());
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  }
+</script>
+</body>
+</html>
